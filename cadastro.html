@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulário de cadastro de voluntários e doadores da ONG Esperança Viva.">
+    <title>ONG Esperança Viva - Cadastro</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>ONG Esperança Viva</h1>
+        <p>Cadastre-se como voluntário ou apoiador.</p>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="projetos.html">Projetos</a></li>
+                <li><a href="cadastro.html">Cadastro</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Formulário de Cadastro</h2>
+            <p>
+                Preencha os dados abaixo para se cadastrar como voluntário, doador ou apoiador da ONG Esperança Viva.
+                As informações serão utilizadas apenas para contato e organização das ações sociais.
+            </p>
+
+            <form action="#" method="post">
+                <fieldset>
+                    <legend>Dados Pessoais</legend>
+
+                    <div>
+                        <label for="nome">Nome Completo:</label>
+                        <input id="nome" name="nome" type="text" required>
+                    </div>
+
+                    <div>
+                        <label for="email">E-mail:</label>
+                        <input id="email" name="email" type="email" required>
+                    </div>
+
+                    <div>
+                        <label for="cpf">CPF:</label>
+                        <input id="cpf" name="cpf" type="text" inputmode="numeric" maxlength="14" required>
+                    </div>
+
+                    <div>
+                        <label for="telefone">Telefone:</label>
+                        <input id="telefone" name="telefone" type="tel" inputmode="numeric" maxlength="15" required>
+                    </div>
+
+                    <div>
+                        <label for="nascimento">Data de Nascimento:</label>
+                        <input id="nascimento" name="nascimento" type="date" required>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Endereço</legend>
+
+                    <div>
+                        <label for="endereco">Endereço:</label>
+                        <input id="endereco" name="endereco" type="text" required>
+                    </div>
+
+                    <div>
+                        <label for="cep">CEP:</label>
+                        <input id="cep" name="cep" type="text" inputmode="numeric" maxlength="9" required>
+                    </div>
+
+                    <div>
+                        <label for="cidade">Cidade:</label>
+                        <input id="cidade" name="cidade" type="text" required>
+                    </div>
+
+                    <div>
+                        <label for="estado">Estado:</label>
+                        <select id="estado" name="estado" required>
+                            <option value="">Selecione</option>
+                            <option value="AC">AC</option>
+                            <option value="AL">AL</option>
+                            <option value="AP">AP</option>
+                            <option value="AM">AM</option>
+                            <option value="BA">BA</option>
+                            <option value="CE">CE</option>
+                            <option value="DF">DF</option>
+                            <option value="ES">ES</option>
+                            <option value="GO">GO</option>
+                            <option value="MA">MA</option>
+                            <option value="MT">MT</option>
+                            <option value="MS">MS</option>
+                            <option value="MG">MG</option>
+                            <option value="PA">PA</option>
+                            <option value="PB">PB</option>
+                            <option value="PR">PR</option>
+                            <option value="PE">PE</option>
+                            <option value="PI">PI</option>
+                            <option value="RJ">RJ</option>
+                            <option value="RN">RN</option>
+                            <option value="RS">RS</option>
+                            <option value="RO">RO</option>
+                            <option value="RR">RR</option>
+                            <option value="SC">SC</option>
+                            <option value="SP">SP</option>
+                            <option value="SE">SE</option>
+                            <option value="TO">TO</option>
+                        </select>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Interesse de Participação</legend>
+
+                    <div>
+                        <p>Como você deseja participar?</p>
+                        <label>
+                            <input type="radio" name="tipo_participacao" value="voluntario" required>
+                            Voluntário(a)
+                        </label>
+                        <label>
+                            <input type="radio" name="tipo_participacao" value="doador">
+                            Doador(a)
+                        </label>
+                        <label>
+                            <input type="radio" name="tipo_participacao" value="ambos">
+                            Ambas as formas
+                        </label>
+                    </div>
+
+                    <div>
+                        <label for="mensagem">Conte-nos um pouco sobre você e como gostaria de ajudar:</label>
+                        <textarea id="mensagem" name="mensagem" rows="4"></textarea>
+                    </div>
+                </fieldset>
+
+                <div>
+                    <button type="submit">Enviar cadastro</button>
+                    <button type="reset">Limpar formulário</button>
+                </div>
+            </form>
+        </section>
+
+        <figure>
+            <img src="imagens/ong.jpg" alt="Pessoa preenchendo cadastro para ser voluntário na ONG">
+            <figcaption>Seu cadastro é o primeiro passo para transformar vidas.</figcaption>
+        </figure>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 ONG Esperança Viva — Cadastro de voluntários e doadores.</p>
+    </footer>
+
+    <!-- Máscaras de CPF, telefone e CEP -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var cpfInput = document.getElementById("cpf");
+            var telefoneInput = document.getElementById("telefone");
+            var cepInput = document.getElementById("cep");
+
+            cpfInput.addEventListener("input", function () {
+                var valor = cpfInput.value.replace(/\D/g, "");
+                if (valor.length > 11) {
+                    valor = valor.slice(0, 11);
+                }
+                if (valor.length > 9) {
+                    valor = valor.replace(/(\d{3})(\d{3})(\d{3})(\d{0,2})/, "$1.$2.$3-$4");
+                } else if (valor.length > 6) {
+                    valor = valor.replace(/(\d{3})(\d{3})(\d{0,3})/, "$1.$2.$3");
+                } else if (valor.length > 3) {
+                    valor = valor.replace(/(\d{3})(\d{0,3})/, "$1.$2");
+                }
+                cpfInput.value = valor;
+            });
+
+            telefoneInput.addEventListener("input", function () {
+                var valor = telefoneInput.value.replace(/\D/g, "");
+                if (valor.length > 11) {
+                    valor = valor.slice(0, 11);
+                }
+                if (valor.length > 6) {
+                    valor = valor.replace(/(\d{2})(\d{5})(\d{0,4})/, "($1) $2-$3");
+                } else if (valor.length > 2) {
+                    valor = valor.replace(/(\d{2})(\d{0,5})/, "($1) $2");
+                } else if (valor.length > 0) {
+                    valor = valor.replace(/(\d{0,2})/, "($1");
+                }
+                telefoneInput.value = valor;
+            });
+
+            cepInput.addEventListener("input", function () {
+                var valor = cepInput.value.replace(/\D/g, "");
+                if (valor.length > 8) {
+                    valor = valor.slice(0, 8);
+                }
+                if (valor.length > 5) {
+                    valor = valor.replace(/(\d{5})(\d{0,3})/, "$1-$2");
+                }
+                cepInput.value = valor;
+            });
+        });
+    </script>
+
+</body>
+</html>
